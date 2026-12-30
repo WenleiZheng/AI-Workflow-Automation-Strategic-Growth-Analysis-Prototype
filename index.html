@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Workflow Automation & Strategic Growth Demo</title>
+  <title>Digital health scenario calculator</title>
   <style>
     :root {
       --ink: #17212b;
@@ -343,32 +343,6 @@
       font-size: 13px;
     }
 
-    .initiative-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-      padding: 10px 8px;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .score {
-      font-weight: 800;
-      color: var(--green);
-      font-variant-numeric: tabular-nums;
-    }
-
     .warning { color: var(--red); font-weight: 800; }
     .ok { color: var(--green); font-weight: 800; }
 
@@ -384,8 +358,8 @@
 <body>
   <header>
     <div>
-      <h1>AI Workflow Automation & Strategic Growth Analysis Prototype</h1>
-      <p class="subtitle">Interactive founder-office case study for a digital health product: market sizing, growth scenarios, KPI design, prioritized initiatives, and AI-assisted internal workflow outputs.</p>
+      <h1>Digital health scenario calculator</h1>
+      <p class="subtitle">Rough market sizing for a hypothetical subscription health product. Public macro data sets two inputs; everything else is an adjustable assumption.</p>
     </div>
     <div class="status-pill" id="scenarioStatus">Base scenario</div>
   </header>
@@ -402,7 +376,7 @@
       </div>
 
       <div class="control-block">
-        <h2>Real Data</h2>
+        <h2>Public data</h2>
         <label for="country">Country source <span id="countryValue">France</span></label>
         <select id="country">
           <option value="FRA">France</option>
@@ -413,24 +387,24 @@
         </select>
         <button class="load-button" id="loadData" type="button">Load World Bank data</button>
         <div class="source-box" id="sourceBox">
-          Macro assumptions are ready to be refreshed from World Bank WDI.
+          Showing illustrative defaults. Load World Bank data to anchor market size and price.
         </div>
       </div>
 
       <div class="control-block">
         <h2>Market Assumptions</h2>
         <label for="tam">Addressable patients <span id="tamValue"></span></label>
-        <input id="tam" type="range" min="50000" max="3000000" step="50000" value="300000">
+        <input id="tam" type="range" min="50000" max="25000000" step="50000" value="300000">
 
         <label for="penetration">3-year penetration <span id="penetrationValue"></span></label>
         <input id="penetration" type="range" min="0.5" max="8" step="0.1" value="2.6">
 
-        <label for="price">Monthly ARPU <span id="priceValue"></span></label>
-        <input id="price" type="range" min="12" max="95" step="1" value="42">
+        <label for="price">Monthly ARPU (USD) <span id="priceValue"></span></label>
+        <input id="price" type="range" min="1" max="150" step="1" value="42">
       </div>
 
       <div class="control-block">
-        <h2>Growth Engine</h2>
+        <h2>Product assumptions</h2>
         <label for="activation">Activation rate <span id="activationValue"></span></label>
         <input id="activation" type="range" min="18" max="72" step="1" value="44">
 
@@ -441,10 +415,6 @@
         <input id="automation" type="range" min="10" max="90" step="1" value="52">
       </div>
 
-      <div class="control-block">
-        <h2>How To Explain It</h2>
-        <p class="subtitle">Public data anchors market size and price proxy. Sliders still represent product assumptions that require proprietary funnel, CRM, or payments data to be truly real.</p>
-      </div>
     </aside>
 
     <section class="workspace">
@@ -452,17 +422,17 @@
         <div class="panel kpi">
           <div class="label">Year-3 users</div>
           <div class="value" id="usersKpi"></div>
-          <div class="note">Patients captured from the addressable market.</div>
+          <div class="note">Addressable patients x penetration.</div>
         </div>
         <div class="panel kpi">
           <div class="label">Year-3 ARR</div>
           <div class="value" id="arrKpi"></div>
-          <div class="note">Run-rate revenue from subscription ARPU.</div>
+          <div class="note">Year-3 users x ARPU x 12.</div>
         </div>
         <div class="panel kpi">
           <div class="label">Ops hours saved</div>
           <div class="value" id="hoursKpi"></div>
-          <div class="note">Monthly internal workflow time saved.</div>
+          <div class="note">Assumed 420 h/month baseline x automation coverage.</div>
         </div>
         <div class="panel kpi">
           <div class="label">Decision signal</div>
@@ -474,15 +444,15 @@
       <div class="grid two-col">
         <div class="panel chart-panel">
           <div class="panel-title">
-            <h3>Growth Scenario Model</h3>
-            <small>Users and ARR projection</small>
+            <h3>Users, months 1 to 36</h3>
+            <small>Assumed ramp to the year-3 figure</small>
           </div>
-          <canvas id="growthChart" width="900" height="320" aria-label="growth chart"></canvas>
+          <canvas id="growthChart" width="900" height="320" aria-label="users by month"></canvas>
         </div>
 
         <div class="panel automation-panel">
           <div class="panel-title">
-            <h3>LLM-Assisted Workflow</h3>
+            <h3>Workflow idea (not built)</h3>
             <small id="workflowImpact"></small>
           </div>
           <div class="automation-flow">
@@ -493,8 +463,8 @@
             </div>
             <div class="flow-step">
               <div class="step-index">2</div>
-              <div class="step-text"><strong>LLM extraction</strong><span>Summarize evidence, extract action items, risks, owners, and deadlines.</span></div>
-              <div class="tag">AI</div>
+              <div class="step-text"><strong>Extraction by a language model</strong><span>Summarize evidence, extract action items, risks, owners, and deadlines.</span></div>
+              <div class="tag">Idea</div>
             </div>
             <div class="flow-step">
               <div class="step-index">3</div>
@@ -512,52 +482,33 @@
 
       <div class="panel memo-panel">
         <div class="panel-title">
-          <h3>Executive Pack</h3>
-          <small>Auto-generated from the current assumptions</small>
+          <h3>Summary</h3>
+          <small>Fixed text templates filled with the current numbers</small>
         </div>
         <div class="memo-grid">
           <div class="memo-card">
-            <h4>Weekly Update Draft</h4>
+            <h4>Current figures</h4>
             <ul id="weeklyUpdate"></ul>
           </div>
           <div class="memo-card">
-            <h4>Decision Memo</h4>
+            <h4>Reading</h4>
             <ul id="decisionMemo"></ul>
           </div>
         </div>
 
-        <table class="initiative-table">
-          <thead>
-            <tr>
-              <th>Initiative</th>
-              <th>Business link</th>
-              <th>Effort</th>
-              <th>Priority</th>
-            </tr>
-          </thead>
-          <tbody id="initiatives"></tbody>
-        </table>
       </div>
     </section>
   </main>
 
+  <script src="model.js"></script>
   <script>
-    const inputs = {
-      tam: document.getElementById("tam"),
-      penetration: document.getElementById("penetration"),
-      price: document.getElementById("price"),
-      activation: document.getElementById("activation"),
-      retention: document.getElementById("retention"),
-      automation: document.getElementById("automation")
-    };
+    const { marketAnchor, scenarioValues, model } = window.GrowthModel;
 
-    const countryNames = {
-      FRA: "France",
-      DEU: "Germany",
-      GBR: "United Kingdom",
-      USA: "United States",
-      CHN: "China"
-    };
+    const inputs = Object.fromEntries(
+      ["tam", "penetration", "price", "activation", "retention", "automation"]
+        .map(id => [id, document.getElementById(id)]));
+
+    const countryNames = { FRA: "France", DEU: "Germany", GBR: "United Kingdom", USA: "United States", CHN: "China" };
 
     const indicators = {
       population: "SP.POP.TOTL",
@@ -565,57 +516,25 @@
       healthSpendPc: "SH.XPD.CHEX.PC.CD"
     };
 
-    const scenarioDefaults = {
-      base: { tam: 300000, penetration: 2.6, price: 42, activation: 44, retention: 61, automation: 52 },
-      growth: { tam: 450000, penetration: 4.4, price: 55, activation: 56, retention: 70, automation: 68 },
-      stress: { tam: 180000, penetration: 1.4, price: 31, activation: 33, retention: 46, automation: 35 }
-    };
-
-    const scenarioMultipliers = {
-      base: { tam: 1, price: 1, penetration: 2.6, activation: 44, retention: 61, automation: 52 },
-      growth: { tam: 1.25, price: 1.15, penetration: 4.4, activation: 56, retention: 70, automation: 68 },
-      stress: { tam: 0.7, price: 0.85, penetration: 1.4, activation: 33, retention: 46, automation: 35 }
-    };
-
     const formatters = {
       compact: new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }),
-      money: new Intl.NumberFormat("en", { style: "currency", currency: "EUR", notation: "compact", maximumFractionDigits: 1 }),
+      money: new Intl.NumberFormat("en", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }),
       int: new Intl.NumberFormat("en", { maximumFractionDigits: 0 })
     };
 
     const chart = document.getElementById("growthChart");
     const ctx = chart.getContext("2d");
-    let macroData = null;
+    let anchor = null;
+    let anchorCountry = null;
     let activeScenario = "base";
 
-    function readState() {
-      return Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, Number(input.value)]));
-    }
-
-    function clamp(value, min, max) {
-      return Math.min(Math.max(value, min), max);
-    }
-
-    function roundToStep(value, step) {
-      return Math.round(value / step) * step;
-    }
-
-    function scenarioValues(name) {
-      if (!macroData) return scenarioDefaults[name];
-      const scenario = scenarioMultipliers[name];
-      return {
-        tam: roundToStep(clamp(macroData.addressablePatients * scenario.tam, 50000, 3000000), 50000),
-        penetration: scenario.penetration,
-        price: Math.round(clamp(macroData.monthlyPriceProxy * scenario.price, 12, 95)),
-        activation: scenario.activation,
-        retention: scenario.retention,
-        automation: scenario.automation
-      };
+    function setInputs(values) {
+      Object.entries(values).forEach(([key, value]) => inputs[key].value = value);
     }
 
     function applyScenario(name) {
       activeScenario = name;
-      Object.entries(scenarioValues(name)).forEach(([key, value]) => inputs[key].value = value);
+      setInputs(scenarioValues(name, anchor));
       document.querySelectorAll(".segmented button").forEach(button => {
         button.classList.toggle("active", button.dataset.scenario === name);
       });
@@ -628,241 +547,108 @@
       const response = await fetch(url);
       if (!response.ok) throw new Error(`World Bank request failed: ${response.status}`);
       const payload = await response.json();
-      const rows = Array.isArray(payload) ? payload[1] || [] : [];
-      const latest = rows.find((row) => row.value !== null && row.value !== undefined);
+      const latest = (payload[1] || []).find(row => row.value !== null);
       if (!latest) throw new Error(`No data returned for ${indicator}`);
-      return {
-        indicator,
-        value: Number(latest.value),
-        year: latest.date,
-        country: latest.country?.value || countryNames[country] || country
-      };
+      return { value: Number(latest.value), year: latest.date };
     }
 
     async function loadRealData() {
       const button = document.getElementById("loadData");
       const country = document.getElementById("country").value;
+      const box = document.getElementById("sourceBox");
       button.disabled = true;
       button.textContent = "Loading...";
-      document.getElementById("sourceBox").textContent = "Fetching World Bank WDI indicators...";
+      box.textContent = "Fetching World Bank indicators...";
 
       try {
-        const [population, age65Share, healthSpendPc] = await Promise.all([
-          fetchLatestIndicator(country, indicators.population),
-          fetchLatestIndicator(country, indicators.age65Share),
-          fetchLatestIndicator(country, indicators.healthSpendPc)
-        ]);
+        const [population, age65Share, healthSpendPc] = await Promise.all(
+          Object.values(indicators).map(code => fetchLatestIndicator(country, code)));
 
-        const age65Population = population.value * age65Share.value / 100;
-        const addressablePatients = Math.round(Math.min(Math.max(age65Population * 0.08, 50000), 3000000) / 50000) * 50000;
-        const monthlyPriceProxy = Math.round(Math.min(Math.max((healthSpendPc.value / 12) * 0.08, 12), 95));
-
-        inputs.tam.value = addressablePatients;
-        inputs.price.value = monthlyPriceProxy;
-        macroData = { country, population, age65Share, healthSpendPc, addressablePatients, monthlyPriceProxy };
-        Object.entries(scenarioValues(activeScenario)).forEach(([key, value]) => inputs[key].value = value);
-
+        anchor = marketAnchor(population.value, age65Share.value, healthSpendPc.value);
+        anchorCountry = country;
+        setInputs(scenarioValues(activeScenario, anchor));
         document.getElementById("countryValue").textContent = countryNames[country];
-        document.getElementById("sourceBox").innerHTML = `
-          <strong>${countryNames[country]}</strong> loaded from World Bank WDI:
-          population ${formatters.compact.format(population.value)} (${population.year}),
-          age 65+ ${age65Share.value.toFixed(1)}% (${age65Share.year}),
-          health spend pc USD ${formatters.int.format(healthSpendPc.value)} (${healthSpendPc.year}).
-          <br><a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392" target="_blank" rel="noreferrer">World Bank Indicators API documentation</a>
-        `;
+        box.textContent = `${countryNames[country]}: population ${formatters.compact.format(population.value)} (${population.year}), `
+          + `age 65+ ${age65Share.value.toFixed(1)}% (${age65Share.year}), `
+          + `health spend per capita USD ${formatters.int.format(healthSpendPc.value)} (${healthSpendPc.year}). Source: World Bank WDI.`;
         render();
       } catch (error) {
-        document.getElementById("sourceBox").textContent = `Could not load live data: ${error.message}. Current fallback assumptions remain active.`;
+        box.textContent = `Could not load data: ${error.message}. The current inputs are unchanged.`;
       } finally {
         button.disabled = false;
         button.textContent = "Load World Bank data";
       }
     }
 
-    function model(state) {
-      const year3Users = state.tam * state.penetration / 100;
-      const activationQuality = state.activation / 44;
-      const retentionQuality = state.retention / 61;
-      const monthlyOpsBase = 420;
-      const hoursSaved = monthlyOpsBase * state.automation / 100;
-      const arr = year3Users * state.price * 12;
-      const riskPenalty = state.retention < 50 ? 18 : state.retention < 60 ? 8 : 0;
-      const rawSignalScore = Math.round(
-        34 * Math.min(state.penetration / 4, 1.4) +
-        24 * Math.min(activationQuality, 1.4) +
-        24 * Math.min(retentionQuality, 1.35) +
-        18 * Math.min(state.automation / 65, 1.35) -
-        riskPenalty
-      );
-      const signalScore = clamp(rawSignalScore, 0, 100);
-
-      const months = Array.from({ length: 12 }, (_, index) => index + 1);
-      const users = months.map(month => {
-        const ramp = Math.pow(month / 12, 1.18);
-        return Math.round(year3Users * ramp * (0.74 + activationQuality * 0.13 + retentionQuality * 0.13));
-      });
-      const revenue = users.map(userCount => userCount * state.price * 12);
-
-      return { year3Users, arr, hoursSaved, signalScore, rawSignalScore, months, users, revenue };
-    }
-
-    function drawChart(result) {
-      const width = chart.width;
-      const height = chart.height;
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, height);
-
-      const pad = { left: 62, right: 36, top: 24, bottom: 42 };
+    function drawChart(users) {
+      const { width, height } = chart;
+      const pad = { left: 62, right: 20, top: 24, bottom: 42 };
       const plotW = width - pad.left - pad.right;
       const plotH = height - pad.top - pad.bottom;
-      const maxUsers = Math.max(...result.users) * 1.12;
-      const maxRevenue = Math.max(...result.revenue) * 1.12;
+      const max = Math.max(...users) * 1.12;
 
+      ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = "#d9e0e7";
-      ctx.lineWidth = 1;
       ctx.font = "12px Segoe UI, Arial";
       ctx.fillStyle = "#5b6875";
-
       for (let i = 0; i <= 4; i++) {
         const y = pad.top + plotH * i / 4;
         ctx.beginPath();
         ctx.moveTo(pad.left, y);
         ctx.lineTo(width - pad.right, y);
         ctx.stroke();
-        const label = formatters.compact.format(maxUsers * (1 - i / 4));
-        ctx.fillText(label, 12, y + 4);
+        ctx.fillText(formatters.compact.format(max * (1 - i / 4)), 12, y + 4);
       }
 
-      const barW = plotW / result.months.length * 0.56;
-      result.users.forEach((userCount, index) => {
-        const x = pad.left + index * plotW / (result.months.length - 1);
-        const barH = plotH * userCount / maxUsers;
-        ctx.fillStyle = "#9fd5cf";
-        ctx.fillRect(x - barW / 2, pad.top + plotH - barH, barW, barH);
+      const slot = plotW / users.length;
+      users.forEach((count, index) => {
+        const barH = plotH * count / max;
+        const x = pad.left + index * slot;
+        ctx.fillStyle = "#008c8c";
+        ctx.fillRect(x + slot * 0.2, pad.top + plotH - barH, slot * 0.6, barH);
+        if ((index + 1) % 6 === 0) {
+          ctx.fillStyle = "#5b6875";
+          ctx.fillText(`M${index + 1}`, x - 4, height - 16);
+        }
       });
-
-      ctx.beginPath();
-      result.revenue.forEach((revenue, index) => {
-        const x = pad.left + index * plotW / (result.months.length - 1);
-        const y = pad.top + plotH - plotH * revenue / maxRevenue;
-        if (index === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = "#2563eb";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      result.revenue.forEach((revenue, index) => {
-        const x = pad.left + index * plotW / (result.months.length - 1);
-        const y = pad.top + plotH - plotH * revenue / maxRevenue;
-        ctx.fillStyle = "#2563eb";
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.fillStyle = "#5b6875";
-      result.months.forEach((month, index) => {
-        const x = pad.left + index * plotW / (result.months.length - 1);
-        if (index % 2 === 0 || index === 11) ctx.fillText(`M${month}`, x - 9, height - 16);
-      });
-
-      ctx.fillStyle = "#008c8c";
-      ctx.fillRect(width - 214, 18, 14, 14);
-      ctx.fillStyle = "#17212b";
-      ctx.fillText("Users", width - 194, 30);
-      ctx.strokeStyle = "#2563eb";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(width - 126, 25);
-      ctx.lineTo(width - 94, 25);
-      ctx.stroke();
-      ctx.fillText("ARR", width - 84, 30);
     }
 
     function setList(id, items) {
-      const node = document.getElementById(id);
-      node.innerHTML = "";
-      items.forEach(item => {
+      document.getElementById(id).replaceChildren(...items.map(text => {
         const li = document.createElement("li");
-        li.innerHTML = item;
-        node.appendChild(li);
-      });
-    }
-
-    function renderInitiatives(state, result) {
-      const rows = [
-        {
-          name: "Provider referral loop",
-          link: "Improves activation and trust",
-          effort: "Medium",
-          score: Math.round(state.activation * 0.8 + state.retention * 0.25)
-        },
-        {
-          name: "AI research-to-memo workflow",
-          link: "Saves founder-office time",
-          effort: "Low",
-          score: Math.round(state.automation * 0.95 + result.hoursSaved / 25)
-        },
-        {
-          name: "Retention intervention playbook",
-          link: "Protects LTV and ARR",
-          effort: "Medium",
-          score: Math.round(state.retention * 0.9 + state.price * 0.15)
-        },
-        {
-          name: "B2B payer pilot",
-          link: "Expands TAM access",
-          effort: "High",
-          score: Math.round(state.penetration * 10 + state.tam / 20000)
-        }
-      ].sort((a, b) => b.score - a.score);
-
-      document.getElementById("initiatives").innerHTML = rows.map(row => `
-        <tr>
-          <td><strong>${row.name}</strong></td>
-          <td>${row.link}</td>
-          <td>${row.effort}</td>
-          <td class="score">${row.score}</td>
-        </tr>
-      `).join("");
+        li.textContent = text;
+        return li;
+      }));
     }
 
     function render() {
-      const state = readState();
+      const state = Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, Number(input.value)]));
       const result = model(state);
 
       document.getElementById("tamValue").textContent = formatters.int.format(state.tam);
       document.getElementById("penetrationValue").textContent = `${state.penetration.toFixed(1)}%`;
-      document.getElementById("priceValue").textContent = `EUR ${state.price}`;
-      document.getElementById("activationValue").textContent = `${state.activation}%`;
-      document.getElementById("retentionValue").textContent = `${state.retention}%`;
-      document.getElementById("automationValue").textContent = `${state.automation}%`;
+      document.getElementById("priceValue").textContent = state.price;
+      ["activation", "retention", "automation"].forEach(key => {
+        document.getElementById(`${key}Value`).textContent = `${state[key]}%`;
+      });
 
       document.getElementById("usersKpi").textContent = formatters.compact.format(result.year3Users);
       document.getElementById("arrKpi").textContent = formatters.money.format(result.arr);
       document.getElementById("hoursKpi").textContent = `${Math.round(result.hoursSaved)}h`;
+      document.getElementById("signalKpi").textContent = result.signal;
+      document.getElementById("signalKpi").className = `value ${result.signal === "Hold" ? "warning" : "ok"}`;
+      document.getElementById("signalNote").textContent = `Heuristic score ${result.score}/100. Scale 78+, Pilot 58-77.`;
+      document.getElementById("workflowImpact").textContent = `${Math.round(result.hoursSaved)} h/month assumed`;
 
-      const signal = result.signalScore >= 78 ? "Scale" : result.signalScore >= 58 ? "Pilot" : "Hold";
-      document.getElementById("signalKpi").textContent = signal;
-      document.getElementById("signalKpi").className = `value ${signal === "Hold" ? "warning" : "ok"}`;
-      document.getElementById("signalNote").textContent = `Composite score: ${result.signalScore}/100. Thresholds: Scale 78+, Pilot 58-77.`;
-      document.getElementById("workflowImpact").textContent = `${Math.round(result.hoursSaved)} monthly hours saved`;
-
-      drawChart(result);
+      drawChart(result.users);
       setList("weeklyUpdate", [
-        `Current model implies <strong>${formatters.compact.format(result.year3Users)}</strong> year-3 users and <strong>${formatters.money.format(result.arr)}</strong> ARR.`,
-        macroData ? `Market anchor: <strong>${countryNames[macroData.country]}</strong> public health and population data from World Bank WDI.` : `Market anchor: synthetic assumptions until public data is loaded.`,
-        `Main growth constraint: <strong>${state.activation < 45 ? "activation" : state.retention < 60 ? "retention" : "market access"}</strong>.`,
-        `Automation can remove about <strong>${Math.round(result.hoursSaved)}</strong> monthly hours from research synthesis and reporting.`
+        `${formatters.compact.format(result.year3Users)} year-3 users and ${formatters.money.format(result.arr)} ARR.`,
+        anchor ? `Market size and price anchored on World Bank data for ${countryNames[anchorCountry]}.` : "Market size and price are illustrative defaults."
       ]);
       setList("decisionMemo", [
-        `Recommendation: <strong>${signal}</strong> the opportunity under the current scenario.`,
-        `Next evidence needed: validate willingness-to-pay around <strong>EUR ${state.price}/month</strong>.`,
-        `Operational priority: automate research intake before scaling dashboard reporting.`
+        `Score suggests: ${result.signal}.`,
+        `Evidence needed first: willingness to pay USD ${state.price} per month.`
       ]);
-      renderInitiatives(state, result);
     }
 
     Object.values(inputs).forEach(input => input.addEventListener("input", render));
