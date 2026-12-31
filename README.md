@@ -9,6 +9,15 @@ The repository name is broader than what is built: there is no AI, language mode
 here. It is a static HTML page with arithmetic in JavaScript. The workflow panel on the page is a
 sketch of an idea and is labelled as not built.
 
+## In 30 seconds
+
+| | |
+|---|---|
+| **Problem** | A market-size figure hides the assumptions that produce it. |
+| **Approach** | A static page computes users and revenue from adjustable inputs, two of which can be anchored on World Bank data. |
+| **Finding** | Loading France's figures moves annual recurring revenue from USD 3.9M to USD 14M, a result that rests on two assumed 8% shares. |
+| **Limit** | A way to compare scenarios, not a forecast: no cost side, churn model or uncertainty ranges. |
+
 ## Example
 
 With the default assumptions (300,000 addressable patients, 2.6% penetration, USD 42 per month):
@@ -41,6 +50,13 @@ node --test
 
 [model.js](model.js) holds these and is what the tests cover. The World Bank indicators are
 `SP.POP.TOTL`, `SP.POP.65UP.TO.ZS` and `SH.XPD.CHEX.PC.CD`.
+
+## Design decisions
+
+- The calculations sit in [model.js](model.js) with no DOM access, so Node can test them without a browser.
+- The assumed shares are named constants, marked in the code as assumptions rather than estimates.
+- Market size and price from country data are clamped to the slider ranges, and a test checks that a large country stays inside them.
+- If the World Bank request fails, the page says so and leaves the current inputs unchanged.
 
 ## Limitations
 
