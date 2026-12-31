@@ -6,8 +6,7 @@ data and a few adjustable assumptions, so the effect of each assumption is visib
 ![CI](https://github.com/WenleiZheng/AI-Workflow-Automation-Strategic-Growth-Analysis-Prototype/actions/workflows/ci.yml/badge.svg)
 
 The repository name is broader than what is built: there is no AI, language model or automation
-here. It is a static HTML page with arithmetic in JavaScript. The workflow panel on the page is a
-sketch of an idea and is labelled as not built.
+here. It is a static HTML page with arithmetic in JavaScript.
 
 ## In 30 seconds
 
@@ -45,7 +44,6 @@ node --test
 | Year-3 users | addressable patients x penetration |
 | Year-3 ARR | year-3 users x ARPU x 12 |
 | Users by month | year-3 users x (month / 36) ^ 1.18 |
-| Hours saved per month | 420 x automation coverage |
 | Decision signal | weighted sum of penetration, activation, retention and automation, minus a low-retention penalty; 78+ Scale, 58-77 Pilot, else Hold |
 
 [model.js](model.js) holds these and is what the tests cover. The World Bank indicators are
@@ -55,12 +53,13 @@ node --test
 
 - The calculations sit in [model.js](model.js) with no DOM access, so Node can test them without a browser.
 - The assumed shares are named constants, marked in the code as assumptions rather than estimates.
-- Market size and price from country data are clamped to the slider ranges, and a test checks that a large country stays inside them.
+- Market size and price from country data are clamped to the slider ranges, and a test covers a large and a small country.
 - If the World Bank request fails, the page says so and leaves the current inputs unchanged.
 
 ## Limitations
 
-- Activation and retention affect only the decision score, not users or revenue.
+- Activation, retention and automation coverage affect only the decision score, not users or revenue.
+- A small country's addressable market is raised to the slider minimum of 50,000 patients, which overstates it.
 - The score weights are hand-picked and not validated; the default scenario already scores "Scale".
 - Health spend per head is not willingness to pay, and age 65+ is not a patient population.
 - No cost side, churn model or uncertainty ranges.

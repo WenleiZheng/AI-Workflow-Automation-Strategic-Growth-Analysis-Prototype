@@ -5,7 +5,6 @@
   // Assumed shares. They are not estimates; change them for a real product.
   const ADDRESSABLE_SHARE_OF_65_PLUS = 0.08;
   const PRICE_SHARE_OF_HEALTH_SPEND = 0.08;
-  const BASELINE_WORKFLOW_HOURS = 420;
   const RAMP_EXPONENT = 1.18;
 
   const SCENARIOS = {
@@ -41,7 +40,6 @@
   function model(state) {
     const year3Users = state.tam * state.penetration / 100;
     const arr = year3Users * state.price * 12;
-    const hoursSaved = BASELINE_WORKFLOW_HOURS * state.automation / 100;
 
     // Hand-picked weights. A way to compare scenarios, not a validated score.
     const riskPenalty = state.retention < 50 ? 18 : state.retention < 60 ? 8 : 0;
@@ -59,7 +57,7 @@
     const users = Array.from({ length: 36 }, (_, i) =>
       Math.round(year3Users * Math.pow((i + 1) / 36, RAMP_EXPONENT)));
 
-    return { year3Users, arr, hoursSaved, score, signal, users };
+    return { year3Users, arr, score, signal, users };
   }
 
   Object.assign(exports, { LIMITS, SCENARIOS, marketAnchor, scenarioValues, model });

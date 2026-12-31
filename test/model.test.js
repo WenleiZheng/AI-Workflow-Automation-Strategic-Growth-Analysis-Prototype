@@ -24,10 +24,14 @@ test("scenarios are ordered", () => {
   assert.deepStrictEqual([stress.signal, base.signal, growth.signal], ["Hold", "Scale", "Scale"]);
 });
 
-test("large and small countries stay inside the slider ranges without flattening", () => {
+test("large and small countries stay inside the slider ranges", () => {
   const large = scenarioValues("base", marketAnchor(1.41e9, 14.7, 700));
   assert.ok(large.tam > 16e6 && large.tam < LIMITS.tam[1]);
   assert.strictEqual(large.price, 5);
+  // About 8,300 addressable patients before clamping: raised to the slider minimum.
+  const small = scenarioValues("base", marketAnchor(670000, 15.5, 6000));
+  assert.strictEqual(small.tam, LIMITS.tam[0]);
+  assert.strictEqual(small.price, 40);
 });
 
 test("page loads model.js and has every element the script looks up", () => {

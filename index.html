@@ -197,7 +197,7 @@
     }
 
     .kpis {
-      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
     }
 
     .kpi {
@@ -227,16 +227,12 @@
       line-height: 1.35;
     }
 
-    .two-col {
-      grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
-      margin-top: 16px;
-    }
-
     .chart-panel,
-    .automation-panel,
     .memo-panel {
       padding: 18px;
     }
+
+    .chart-panel { margin-top: 16px; }
 
     .panel-title {
       display: flex;
@@ -260,56 +256,6 @@
       width: 100%;
       height: 270px;
       display: block;
-    }
-
-    .automation-flow {
-      display: grid;
-      gap: 10px;
-    }
-
-    .flow-step {
-      display: grid;
-      grid-template-columns: 34px 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fbfcfd;
-    }
-
-    .step-index {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: white;
-      background: var(--teal);
-      font-size: 13px;
-    }
-
-    .step-text strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 3px;
-    }
-
-    .step-text span {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.35;
-    }
-
-    .tag {
-      border-radius: 999px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #eef2f7;
-      color: #344054;
-      white-space: nowrap;
     }
 
     .memo-panel {
@@ -349,7 +295,7 @@
     @media (max-width: 980px) {
       main { grid-template-columns: 1fr; }
       aside { border-right: 0; border-bottom: 1px solid var(--line); }
-      .kpis, .two-col, .memo-grid { grid-template-columns: 1fr; }
+      .kpis, .memo-grid { grid-template-columns: 1fr; }
       header { flex-direction: column; }
       .status-pill { white-space: normal; }
     }
@@ -430,54 +376,18 @@
           <div class="note">Year-3 users x ARPU x 12.</div>
         </div>
         <div class="panel kpi">
-          <div class="label">Ops hours saved</div>
-          <div class="value" id="hoursKpi"></div>
-          <div class="note">Assumed 420 h/month baseline x automation coverage.</div>
-        </div>
-        <div class="panel kpi">
           <div class="label">Decision signal</div>
           <div class="value" id="signalKpi"></div>
           <div class="note" id="signalNote"></div>
         </div>
       </div>
 
-      <div class="grid two-col">
-        <div class="panel chart-panel">
-          <div class="panel-title">
-            <h3>Users, months 1 to 36</h3>
-            <small>Assumed ramp to the year-3 figure</small>
-          </div>
-          <canvas id="growthChart" width="900" height="320" aria-label="users by month"></canvas>
+      <div class="panel chart-panel">
+        <div class="panel-title">
+          <h3>Users, months 1 to 36</h3>
+          <small>Assumed ramp to the year-3 figure</small>
         </div>
-
-        <div class="panel automation-panel">
-          <div class="panel-title">
-            <h3>Workflow idea (not built)</h3>
-            <small id="workflowImpact"></small>
-          </div>
-          <div class="automation-flow">
-            <div class="flow-step">
-              <div class="step-index">1</div>
-              <div class="step-text"><strong>Research intake</strong><span>Collect competitor notes, user interviews, policy signals, and KPI anomalies.</span></div>
-              <div class="tag">Input</div>
-            </div>
-            <div class="flow-step">
-              <div class="step-index">2</div>
-              <div class="step-text"><strong>Extraction by a language model</strong><span>Summarize evidence, extract action items, risks, owners, and deadlines.</span></div>
-              <div class="tag">Idea</div>
-            </div>
-            <div class="flow-step">
-              <div class="step-index">3</div>
-              <div class="step-text"><strong>Decision memo</strong><span>Draft weekly update and initiative recommendation for senior stakeholders.</span></div>
-              <div class="tag">Output</div>
-            </div>
-            <div class="flow-step">
-              <div class="step-index">4</div>
-              <div class="step-text"><strong>Dashboard refresh</strong><span>Link operational metrics to growth model and prioritization score.</span></div>
-              <div class="tag">BI</div>
-            </div>
-          </div>
-        </div>
+        <canvas id="growthChart" width="900" height="320" aria-label="users by month"></canvas>
       </div>
 
       <div class="panel memo-panel">
@@ -634,11 +544,9 @@
 
       document.getElementById("usersKpi").textContent = formatters.compact.format(result.year3Users);
       document.getElementById("arrKpi").textContent = formatters.money.format(result.arr);
-      document.getElementById("hoursKpi").textContent = `${Math.round(result.hoursSaved)}h`;
       document.getElementById("signalKpi").textContent = result.signal;
       document.getElementById("signalKpi").className = `value ${result.signal === "Hold" ? "warning" : "ok"}`;
       document.getElementById("signalNote").textContent = `Heuristic score ${result.score}/100. Scale 78+, Pilot 58-77.`;
-      document.getElementById("workflowImpact").textContent = `${Math.round(result.hoursSaved)} h/month assumed`;
 
       drawChart(result.users);
       setList("weeklyUpdate", [
